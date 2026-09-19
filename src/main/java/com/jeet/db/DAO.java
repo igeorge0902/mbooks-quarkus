@@ -609,7 +609,7 @@ public class DAO {
 	/**
 	 * Reserves seats for a screening, produces tickets for the purchase.
 	 */
-	@ObservedLog(category = "LOG-HIBERNATE-TX", level = LogLevel.INFO)
+	@ObservedLog(category = "LOG-HIBERNATE-TX", level = LogLevel.INFO, includeArgs = true)
 	@Transactional
 	public synchronized List<Ticket> bookTickets(int screeningDateId, List<String> seats, String uuid, String orderId) throws InterruptedException {
 		try (Session session = factory.openSession()) {

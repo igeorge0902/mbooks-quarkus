@@ -1,4 +1,4 @@
-package com.jeet.booking;
+package com.jeet.service.booking;
 
 import com.braintreegateway.*;
 import com.jeet.api.Purchase;
@@ -38,5 +38,9 @@ public class PaymentService {
 
     public Result<Transaction> processTransaction(TransactionRequest request) {
         return gateway.transaction().sale(request);
+    }
+
+    public String generateClientToken() {
+        return gateway.clientToken().generate();
     }
 }

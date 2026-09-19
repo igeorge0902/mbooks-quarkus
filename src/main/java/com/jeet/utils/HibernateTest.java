@@ -39,7 +39,6 @@ import com.jeet.api.Ticket;
 import com.jeet.api.Venues;
 import com.jeet.db.DAO;
 import com.jeet.db.HibernateUtil;
-import com.jeet.service.BookingHandlerImpl;
 import org.hibernate.cache.spi.Region.*;
 
 public class HibernateTest {
@@ -71,7 +70,6 @@ public class HibernateTest {
 		json.put("clientToken", clientToken);
 		*/
 		
-		BookingHandlerImpl bh = new BookingHandlerImpl();
 		//List<Location> venues = DAO.instance().getLocationForMovie(1075);
 
 	//	Purchase purchase_ = bh.getBrainTreeCustomerId("65f63602-6ddf-11e5-8441-71caa0c5f788");
@@ -109,7 +107,7 @@ public class HibernateTest {
 	//	ticketIds.add(78);
 	//	ticketIds.add(82);
 		
-		bh.deletePurchase(176);
+		new DAO().deletePurchase(176);
 		
 	/*
       	List<Purchase> purchases = bh.getAllPurchases("65f63602-6ddf-11e5-8441-71caa0c5f788");

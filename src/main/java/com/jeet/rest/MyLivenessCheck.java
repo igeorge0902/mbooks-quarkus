@@ -1,4 +1,4 @@
-package com.jeet;
+package com.jeet.rest;
 
 import org.eclipse.microprofile.health.HealthCheck;
 import org.eclipse.microprofile.health.HealthCheckResponse;

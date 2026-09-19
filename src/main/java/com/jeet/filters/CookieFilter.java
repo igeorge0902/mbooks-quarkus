@@ -15,9 +15,6 @@ import jakarta.ws.rs.ext.Provider;
 @PreMatching
 public class CookieFilter implements ContainerRequestFilter {
 
-    private static volatile String xsrfToken;
-    private static volatile Map<String, Cookie> cookies;
-    private static volatile Cookie cookie;
     private static final int KEYSIZE = 128;
     private static final int ITERATIONCOUNT = 1000;
     private static final AesUtil aesUtil = new AesUtil(KEYSIZE, ITERATIONCOUNT);
@@ -33,13 +30,13 @@ public class CookieFilter implements ContainerRequestFilter {
 
         if (requestContext.getUriInfo().getPath().contains("purchases")
                 || requestContext.getUriInfo().getPath().contains("payment")) {
-            cookies = requestContext.getCookies();
+            Map<String, Cookie> cookies = requestContext.getCookies();
             System.out.println("Cookie filter running...");
 
             if (!cookies.isEmpty()) {
-                cookie = cookies.get("XSRF-TOKEN");
+               Cookie cookie = cookies.get("XSRF-TOKEN");
                 if (cookie != null) {
-                    xsrfToken = aesUtil.encrypt(
+                    String xsrfToken = aesUtil.encrypt(
                             SALT,
                             IV,
                             requestContext.getHeaderString("TIME_").toString(),

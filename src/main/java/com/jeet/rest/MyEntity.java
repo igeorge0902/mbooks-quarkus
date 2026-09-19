@@ -1,4 +1,4 @@
-package com.jeet;
+package com.jeet.rest;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
