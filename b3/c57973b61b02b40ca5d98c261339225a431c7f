@@ -1,0 +1,150 @@
+TRENDING_MOVIES_REFACTOR_DRAFT.md
+  s_bbdf9f9cfecb9d::t_9d6ec552bb6296 25-46
+  s_bbdf9f9cfecb9d::t_482a9bd447c3b6 3-23,47-54,57-62,64,90-93,108-111,127-136,138-141
+  s_bbdf9f9cfecb9d::t_22be773ccd5cf1 55
+  s_bbdf9f9cfecb9d::t_37e476f05aa2b7 63,65-89,94-107,112-126,137,142
+  s_bbdf9f9cfecb9d::t_d16180c023b40c 1-2
+  s_bbdf9f9cfecb9d::t_c949780c0d7d60 24
+  s_bbdf9f9cfecb9d::t_73b9ebfa8e3909 56
+src/main/java/com/jeet/service/MovieService.java
+  h_d154d11af00b83 1-65
+src/main/java/com/jeet/rest/requestbean/CancelTicketParams.java
+  h_d154d11af00b83 1-18
+src/main/java/com/jeet/rest/requestbean/MovieSearchParams.java
+  h_d154d11af00b83 1-11
+src/main/java/com/jeet/service/VenueService.java
+  h_d154d11af00b83 1-100
+src/main/java/com/jeet/rest/requestbean/FullCheckoutParams.java
+  h_d154d11af00b83 1-23
+src/main/java/com/jeet/rest/VenueController.java
+  h_d154d11af00b83 1-235
+src/main/java/com/jeet/rest/PurchaseController.java
+  h_d154d11af00b83 1-78
+src/main/java/com/jeet/rest/responsemapper/VenueMapper.java
+  h_d154d11af00b83 1-72
+src/main/java/com/jeet/rest/responsemapper/PurchaseMapper.java
+  h_d154d11af00b83 1-43
+src/main/java/com/jeet/rest/requestbean/FullTextMovieSearchParams.java
+  h_d154d11af00b83 1-17
+src/main/java/com/jeet/rest/requestbean/TrendingMoviesParams.java
+  h_d154d11af00b83 1-14
+src/main/java/com/jeet/rest/requestbean/ScreeningDatesParams.java
+  h_d154d11af00b83 1-11
+src/main/java/com/jeet/service/CheckoutService.java
+  h_d154d11af00b83 1-130
+src/main/java/com/jeet/rest/MovieController.java
+  h_d154d11af00b83 1-143
+src/main/java/com/jeet/rest/requestbean/MoviePagingParams.java
+  h_d154d11af00b83 1-23
+src/main/java/com/jeet/rest/responsemapper/MovieMapper.java
+  h_d154d11af00b83 1-49
+src/main/java/com/jeet/rest/responsemapper/CheckoutMapper.java
+  h_d154d11af00b83 1-34
+src/main/java/com/jeet/rest/CheckoutController.java
+  h_d154d11af00b83 1-54
+log/entity.log.1
+  h_d154d11af00b83 1-6
+log/entity.log.2
+  h_d154d11af00b83 1-10
+log/entity.log.3
+  h_d154d11af00b83 1-12
+log/entity.log.4
+  h_d154d11af00b83 1-2
+log/entity.log.5
+  h_d154d11af00b83 1-6
+log/hibernate-cache.log.1
+  h_d154d11af00b83 1-15
+log/hibernate-cache.log.2
+  h_d154d11af00b83 1-15
+log/hibernate-cache.log.3
+  h_d154d11af00b83 1-15
+log/hibernate-cache.log.4
+  h_d154d11af00b83 1
+log/hibernate-cache.log.5
+  h_d154d11af00b83 1-15
+log/hibernate-sql.log.1
+  h_d154d11af00b83 1
+log/hibernate-sql.log.2
+  h_d154d11af00b83 1-2
+log/hibernate-sql.log.3
+  h_d154d11af00b83 1-2
+log/hibernate-sql.log.4
+  h_d154d11af00b83 1
+log/hibernate-sql.log.5
+  h_d154d11af00b83 1
+src/main/java/com/jeet/rest/ApiResponseFactory.java
+  h_d154d11af00b83 1-47
+src/main/java/com/jeet/rest/responserecord/checkout/FullCheckoutResponse.java
+  h_d154d11af00b83 1-20
+src/main/java/com/jeet/rest/responserecord/movie/MovieListResponse.java
+  h_d154d11af00b83 1-6
+src/main/java/com/jeet/rest/responserecord/movie/MovieSummaryItem.java
+  h_d154d11af00b83 1-10
+src/main/java/com/jeet/rest/responserecord/movie/MovieVenueResponse.java
+  h_d154d11af00b83 1-8
+src/main/java/com/jeet/rest/responserecord/movie/SearchedMoviesResponse.java
+  h_d154d11af00b83 1-6
+src/main/java/com/jeet/rest/responserecord/movie/TrendingMovieItem.java
+  h_d154d11af00b83 1-10
+src/main/java/com/jeet/rest/responserecord/movie/TrendingMoviesResponse.java
+  h_d154d11af00b83 1-6
+src/main/java/com/jeet/rest/responserecord/purchase/PurchaseSummaryItem.java
+  h_d154d11af00b83 1-11
+src/main/java/com/jeet/rest/responserecord/purchase/PurchasesResponse.java
+  h_d154d11af00b83 1-6
+src/main/java/com/jeet/rest/responserecord/purchase/SuccessResponse.java
+  h_d154d11af00b83 1-4
+src/main/java/com/jeet/rest/responserecord/purchase/TicketSummaryItem.java
+  h_d154d11af00b83 1-15
+src/main/java/com/jeet/rest/responserecord/purchase/TicketsResponse.java
+  h_d154d11af00b83 1-6
+src/main/java/com/jeet/rest/responserecord/venue/DeleteScreenResponse.java
+  h_d154d11af00b83 1-4
+src/main/java/com/jeet/rest/responserecord/venue/LocationItem.java
+  h_d154d11af00b83 1-10
+src/main/java/com/jeet/rest/responserecord/venue/LocationsResponse.java
+  h_d154d11af00b83 1-6
+src/main/java/com/jeet/rest/responserecord/venue/ScreenCreatedResponse.java
+  h_d154d11af00b83 1-9
+src/main/java/com/jeet/rest/responserecord/venue/ScreenResponse.java
+  h_d154d11af00b83 1-4
+src/main/java/com/jeet/rest/responserecord/venue/ScreeningDateItem.java
+  h_d154d11af00b83 1-8
+src/main/java/com/jeet/rest/responserecord/venue/ScreeningDatesResponse.java
+  h_d154d11af00b83 1-6
+src/main/java/com/jeet/rest/responserecord/venue/SeatItem.java
+  h_d154d11af00b83 1-10
+src/main/java/com/jeet/rest/responserecord/venue/SeatsResponse.java
+  h_d154d11af00b83 1-6
+src/main/java/com/jeet/rest/responserecord/venue/VenueItem.java
+  h_d154d11af00b83 1-11
+src/main/java/com/jeet/rest/responserecord/venue/VenueScreeningItem.java
+  h_d154d11af00b83 1-13
+src/main/java/com/jeet/rest/responserecord/venue/VenueScreeningsResponse.java
+  h_d154d11af00b83 1-6
+src/main/java/com/jeet/rest/responserecord/venue/VenuesResponse.java
+  h_d154d11af00b83 1-6
+src/test/java/com/jeet/rest/ApiResponseFactoryTest.java
+  h_d154d11af00b83 1-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "b3c57973b61b02b40ca5d98c261339225a431c7f",
+  "prompts": {},
+  "humans": {
+    "h_d154d11af00b83": {
+      "author": "GASPAR, GYORGY <gyorgy.gaspar@lhsystems.com>"
+    }
+  },
+  "sessions": {
+    "s_bbdf9f9cfecb9d": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1789507623495",
+        "model": "unknown"
+      },
+      "human_author": "GASPAR, GYORGY <gyorgy.gaspar@lhsystems.com>"
+    }
+  }
+}
