@@ -168,7 +168,7 @@ public class VenueController {
         }
 
         String screeningDateId = Integer.toString(created.getScreeningDates().getScreeningDatesId());
-        publishAddedMovie(movie, date, venue, actualScreeningId, screeningDateId);
+        publishAddedMovie(movie, date, venue, actualScreeningId, screeningDateId, "created");
         return responses.ok(new ScreenCreatedResponse(
                 movie,
                 date,
@@ -198,6 +198,8 @@ public class VenueController {
         if (updated.getScreenId().contains("Error:")) {
             return responses.error(Response.Status.CONFLICT, response);
         }
+        publishAddedMovie(updated.getMovie().getName(), date, venue, updated.getScreenId(),
+                Integer.toString(updated.getScreeningDates().getScreeningDatesId()), "updated");
         return responses.ok(response);
     }
 
@@ -208,9 +210,15 @@ public class VenueController {
     public Response deleteScreen(String body) throws ParseException, IOException {
         String screeningDateId = new JSONObject(body).getString("ScreeningDatesId");
         DeleteScreenResponse response = new DeleteScreenResponse(screeningDateId);
+        AddMovie snapshot = venueService.getScreenNewsSnapshot(Integer.parseInt(screeningDateId));
+        if (snapshot == null) {
+            return responses.error(Response.Status.CONFLICT, response);
+        }
         if (!venueService.deleteScreen(Integer.parseInt(screeningDateId))) {
             return responses.error(Response.Status.CONFLICT, response);
         }
+        publishAddedMovie(snapshot.movie, snapshot.date, snapshot.venue,
+                snapshot.screeningId, snapshot.screeningDatesId, "deleted");
         return responses.ok(response);
     }
 
@@ -219,13 +227,15 @@ public class VenueController {
             String date,
             String venue,
             String screeningId,
-            String screeningDateId) throws IOException {
+            String screeningDateId,
+            String eventType) throws IOException {
         AddMovie event = new AddMovie();
         event.movie = movie;
         event.date = date;
         event.venue = venue;
         event.screeningId = screeningId;
         event.screeningDatesId = screeningDateId;
+        event.eventType = eventType;
 
         String message = new Serialization().serializeAddMovie(event);
         ExecutorService executor = Executors.newSingleThreadExecutor();

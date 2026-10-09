@@ -10,4 +10,5 @@ public class AddMovie implements Serializable {
 	public String venue;
 	public String screeningId;
 	public String screeningDatesId;
+	public String eventType;
 }

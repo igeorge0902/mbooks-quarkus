@@ -1,6 +1,7 @@
 package com.jeet.service;
 
 import com.jeet.api.*;
+import com.jeet.broadcasting.eventModel.AddMovie;
 import com.jeet.db.DAO;
 import com.jeet.rest.responsemapper.VenueMapper;
 import com.jeet.rest.responserecord.venue.LocationItem;
@@ -96,5 +97,9 @@ public class VenueService {
 
     public boolean deleteScreen(int screeningDateId) {
         return dao.deleteScreen(screeningDateId);
+    }
+
+    public AddMovie getScreenNewsSnapshot(int screeningDateId) {
+        return dao.getScreenNewsSnapshot(screeningDateId);
     }
 }

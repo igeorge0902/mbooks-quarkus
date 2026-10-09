@@ -44,8 +44,7 @@ public class KafkaListener {
                     ConsumerRecords<String, String> records = consumer.poll(Duration.ofMillis(1000));
                     backoff = 1000; // reset on success
                     for (ConsumerRecord<String, String> record : records) {
-                        WebSocketServer.broadcastMessage(record.value());
-                        System.out.println("Sent to WebSocket: " + record.value());
+                        System.out.println("Screen news consumed by mbooks; delivery is handled by mbook.");
                     }
                 } catch (Exception e) {
                     System.err.println("Kafka consumer error (mbooks-movies), retrying in " + backoff + "ms: " + e.getMessage());

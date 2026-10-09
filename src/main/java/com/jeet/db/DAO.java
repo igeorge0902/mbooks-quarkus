@@ -1,6 +1,7 @@
 package com.jeet.db;
 
 import com.jeet.api.*;
+import com.jeet.broadcasting.eventModel.AddMovie;
 import com.jeet.logging.LogLevel;
 import com.jeet.logging.ObservedLog;
 import com.jeet.utils.CustomExceptions;
@@ -768,6 +769,29 @@ public class DAO {
 		}
 	}
 
+	/** Capture scalar event data while the Hibernate session and associations are available. */
+	public AddMovie getScreenNewsSnapshot(int screeningDateId) {
+		try (Session session = factory.openSession()) {
+			Transaction trans = session.beginTransaction();
+			Screen screen = session.createQuery(
+					"from Screen s where s.screeningDates.screeningDatesId = :id", Screen.class)
+					.setParameter("id", screeningDateId)
+					.uniqueResult();
+			AddMovie event = null;
+			if (screen != null) {
+				event = new AddMovie();
+				event.movie = screen.getMovie().getName();
+				event.date = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
+						.format(screen.getScreeningDates().getScreeningDate());
+				event.venue = screen.getScreeningDates().getVenues().getName();
+				event.screeningId = screen.getScreenId();
+				event.screeningDatesId = Integer.toString(screeningDateId);
+			}
+			trans.commit();
+			return event;
+		}
+	}
+
 	//TODO: add controller and admin user in iOS
 	@ObservedLog(category = "LOG-HIBERNATE-TX", level = LogLevel.INFO)
 	public synchronized boolean deleteScreen(int screeningDateId) {
@@ -978,6 +1002,7 @@ public class DAO {
 				trans.commit();
 			} catch (Exception e) {
 				if (trans.isActive()) trans.rollback();
+				return getErrorScreen(e);
 			}
 
 			return screen;
