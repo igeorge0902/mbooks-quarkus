@@ -1,0 +1,28 @@
+src/main/java/com/jeet/db/DAO.java
+  s_8ac63eabe36989::t_b0370d6832b039 4,772-794,1005
+src/main/java/com/jeet/service/VenueService.java
+  s_8ac63eabe36989::t_b0370d6832b039 4,101-103
+  s_8ac63eabe36989::t_fa13ee170ee921 104
+src/main/java/com/jeet/broadcasting/eventModel/AddMovie.java
+  s_8ac63eabe36989::t_cf10d61471943e 13
+src/main/java/com/jeet/rest/VenueController.java
+  s_8ac63eabe36989::t_b0370d6832b039 171,201-202,213-216,220-221,230-231,238
+src/main/java/com/jeet/broadcasting/KafkaListener.java
+  s_8ac63eabe36989::t_cf10d61471943e 47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "655ca5ee802c304e3da3354fb2331aacfeac367b",
+  "prompts": {},
+  "sessions": {
+    "s_8ac63eabe36989": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "de0e1230-056f-496f-8009-1934767b5bc3",
+        "model": "unknown"
+      },
+      "human_author": "GASPAR, GYORGY <gyorgy.gaspar@lhsystems.com>"
+    }
+  }
+}
