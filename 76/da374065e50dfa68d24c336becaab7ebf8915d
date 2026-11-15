@@ -1,0 +1,16 @@
+.gitignore
+  h_d154d11af00b83 50
+pom.xml
+  h_d154d11af00b83 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "76da374065e50dfa68d24c336becaab7ebf8915d",
+  "prompts": {},
+  "humans": {
+    "h_d154d11af00b83": {
+      "author": "GASPAR, GYORGY <gyorgy.gaspar@lhsystems.com>"
+    }
+  }
+}
