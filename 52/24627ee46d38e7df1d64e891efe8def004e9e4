@@ -1,0 +1,43 @@
+src/main/java/com/jeet/db/DAO.java
+  s_5955723e04c5e2::t_c3435fed58e395 7-8,61-65,67-94
+  s_5a607d7d6aa749::t_5fd67861824741 66
+  s_5955723e04c5e2::t_201231d24ef7c7 897
+  s_5955723e04c5e2::t_9f1d439b992c4e 95-97
+src/main/java/com/jeet/broadcasting/eventModel/AddMovie.java
+  s_5955723e04c5e2::t_c536759e3a33c0 4,15-16
+src/main/java/com/jeet/service/MovieService.java
+  s_5a607d7d6aa749::t_c56b8314a2a333 56-58,61-62
+  s_5955723e04c5e2::t_a167a9d14ff054 8,13,55,59-60
+  s_5a607d7d6aa749::t_bef4a3f662564f 63-64
+src/main/java/com/jeet/rest/MovieController.java
+  s_5955723e04c5e2::t_38a6c2a648def6 4,17,19,146,148-151
+  s_5a607d7d6aa749::t_388b22e134f5dd 147
+  s_5a607d7d6aa749::t_e2d90e7f742bb0 152-153
+  s_5a607d7d6aa749::t_bd263a9298a8c4 154
+src/main/java/com/jeet/rest/VenueController.java
+  s_5955723e04c5e2::t_bea721bd61c037 28-29,241
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5224627ee46d38e7df1d64e891efe8def004e9e4",
+  "prompts": {},
+  "sessions": {
+    "s_5955723e04c5e2": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "5179e558-815f-40ec-af8c-cf2c436022f6",
+        "model": "unknown"
+      },
+      "human_author": "GASPAR, GYORGY <gyorgy.gaspar@lhsystems.com>"
+    },
+    "s_5a607d7d6aa749": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "5a710b5a-85e5-4283-8904-3c1cccf914f8",
+        "model": "unknown"
+      },
+      "human_author": "GASPAR, GYORGY <gyorgy.gaspar@lhsystems.com>"
+    }
+  }
+}
