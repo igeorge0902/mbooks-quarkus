@@ -5,10 +5,12 @@ import com.jeet.db.DAO;
 import com.jeet.db.Enums;
 import com.jeet.rest.responsemapper.MovieMapper;
 import com.jeet.rest.responsemapper.VenueMapper;
+import com.jeet.rest.requestbean.NewsEventLookupRequest;
 import com.jeet.rest.responserecord.movie.MovieListResponse;
 import com.jeet.rest.responserecord.movie.MovieVenueResponse;
 import com.jeet.rest.responserecord.movie.SearchedMoviesResponse;
 import com.jeet.rest.responserecord.movie.TrendingMoviesResponse;
+import com.jeet.rest.responserecord.newsevents.NewsEventLookupResponse;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
@@ -48,6 +50,16 @@ public class MovieService {
 
     public TrendingMoviesResponse trendingMovies(int days, int limit) {
         return mapper.toTrendingMovies(dao.getTrendingMovies(days, limit));
+    }
+
+    /**
+     * News Events lookup: resolves the current movie for each existing screening row. Internal
+     * endpoint: mbook sends IDs taken from its own stored events, so the request is not
+     * validated and garbage fails loudly as a 500, which the caller maps to 502.
+     */
+    public NewsEventLookupResponse findMoviesForScreeningDates(NewsEventLookupRequest request) {
+        List<Integer> ids = request.screeningDateIds().stream().map(Integer::valueOf).toList();
+        return new NewsEventLookupResponse(dao.findMoviesForScreeningDates(ids));
     }
 
     private List<Venues> copyVenues(List<Venues> source) {

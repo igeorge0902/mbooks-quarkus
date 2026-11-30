@@ -25,6 +25,8 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 import java.text.ParseException;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -236,6 +238,7 @@ public class VenueController {
         event.screeningId = screeningId;
         event.screeningDatesId = screeningDateId;
         event.eventType = eventType;
+        event.createdAt = LocalDateTime.now(ZoneOffset.UTC);
 
         String message = new Serialization().serializeAddMovie(event);
         ExecutorService executor = Executors.newSingleThreadExecutor();

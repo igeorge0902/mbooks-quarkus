@@ -4,6 +4,8 @@ import com.jeet.api.*;
 import com.jeet.broadcasting.eventModel.AddMovie;
 import com.jeet.logging.LogLevel;
 import com.jeet.logging.ObservedLog;
+import com.jeet.rest.responserecord.newsevents.NewsEventMovieDetails;
+import com.jeet.rest.responserecord.newsevents.NewsEventScreeningDetails;
 import com.jeet.utils.CustomExceptions;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.FlushModeType;
@@ -53,6 +55,43 @@ public class DAO {
 			Movie movie = session.get(Movie.class, movieId);
 			trans.commit();
 			return movie;
+		}
+	}
+
+	/**
+	 * News Events lookup: resolves the current {@code Screen.movie} for each existing
+	 * {@code ScreeningDates} row ID. Missing screens are omitted; a screen without a movie yields a
+	 * null {@code movieDetails}. Results are mapped to DTOs before the session closes.
+	 *
+	 * @param screeningDateIds screening date row IDs; an empty list yields no matches
+	 */
+	@ObservedLog(category = "LOG-ENTITY", level = LogLevel.INFO)
+	public List<NewsEventScreeningDetails> findMoviesForScreeningDates(List<Integer> screeningDateIds) {
+		try (Session session = factory.openSession()) {
+			Transaction trans = session.beginTransaction();
+			List<Object[]> rows = session.createQuery(
+							"select s.screeningDates.screeningDatesId, m from Screen s "
+									+ "left join s.movie m "
+									+ "where s.screeningDates.screeningDatesId in :ids",
+							Object[].class)
+					.setParameter("ids", screeningDateIds)
+					.getResultList();
+			List<NewsEventScreeningDetails> matches = new ArrayList<>(rows.size());
+			for (Object[] row : rows) {
+				Movie m = (Movie) row[1];
+				NewsEventMovieDetails movieDetails = m == null ? null : new NewsEventMovieDetails(
+						Integer.toString(m.getMovieId()),
+						m.getName(),
+						m.getDetail(),
+						m.getThumbnail_picture(),
+						m.getLarge_picture(),
+						m.getiMDB_url(),
+						m.getCategory());
+				matches.add(new NewsEventScreeningDetails(
+						Integer.toString(((Number) row[0]).intValue()), movieDetails));
+			}
+			trans.commit();
+			return matches;
 		}
 	}
 
@@ -855,13 +894,8 @@ public class DAO {
 			session.save(venueEntity);
 			session.buildLockRequest(LockOptions.UPGRADE).lock(venueEntity);
 
-			// Retrieve max screening date ID safely
-			Integer maxDateId = (Integer) session.createQuery("SELECT MAX(screeningDatesId) FROM ScreeningDates").uniqueResult();
-			int newScreeningDateId = (maxDateId == null) ? 1 : maxDateId + 1;
-
-			// Create and save ScreeningDates
+			// Create and save ScreeningDates; the IDENTITY column generates screeningDatesId.
 			ScreeningDates screeningDate = new ScreeningDates();
-			screeningDate.setScreeningDatesId(newScreeningDateId);
 			screeningDate.setMovieId(movieEntity.getMovieId());
 			screeningDate.setScreeningDate(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(date));
 			screeningDate.setVenues(venueEntity);
