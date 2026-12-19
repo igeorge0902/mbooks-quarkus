@@ -10,9 +10,13 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 @Entity
 @Cacheable
+@Table(name = "location")
 public class Location implements Serializable {
 	
 	/**
@@ -26,7 +30,9 @@ public class Location implements Serializable {
     protected String formatted_address;
 
     protected String name;
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     protected double latitude;
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     protected double longitude;
     protected String thumbnail;
     

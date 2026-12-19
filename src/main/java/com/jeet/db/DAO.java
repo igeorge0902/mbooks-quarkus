@@ -594,7 +594,7 @@ public class DAO {
 			newPurchase.setOrderId(orderId);
 			newPurchase.setTime(new Date());
 
-			session.save(newPurchase);
+			session.persist(newPurchase);
 			session.flush();
 
 			// Reload to ensure ID is populated
@@ -639,7 +639,6 @@ public class DAO {
 			Purchase purchase = (Purchase) session.createQuery(hql)
 					.setParameter("purchaseId", purchaseId).uniqueResult();
 			purchase.setBrainTreeId(customerId);
-			session.saveOrUpdate(purchase);
 
 			trans.commit();
 			return purchase;
@@ -660,7 +659,7 @@ public class DAO {
 			purchase.setUuid(uuid);
 			purchase.setOrderId(orderId);
 			purchase.setTime(new Date());
-			session.save(purchase);
+			session.persist(purchase);
 			session.flush();
 
 			List<Ticket> tickets = new ArrayList<>();
@@ -698,8 +697,7 @@ public class DAO {
 
 					seat.setIsReserved("1");
 
-					session.save(newTicket);
-					session.update(seat);
+					session.persist(newTicket);
 
 					tickets.add(newTicket);
 				}
@@ -744,19 +742,18 @@ public class DAO {
 
 			try {
 				for (int i = 0; i < ticketIds.size(); i++) {
-					Ticket tic = session.load(Ticket.class, ticketIds.get(i));
-					Seats seat = session.load(Seats.class, tic.getSeats().getSeatId());
+					Ticket tic = session.getReference(Ticket.class, ticketIds.get(i));
+					Seats seat = session.getReference(Seats.class, tic.getSeats().getSeatId());
 					seat.setIsReserved("0");
 
-					session.saveOrUpdate(seat);
-					session.delete(tic);
+					session.remove(tic);
 				}
 
-				Purchase pur = session.load(Purchase.class, purchaseId);
+				Purchase pur = session.getReference(Purchase.class, purchaseId);
 				List<Ticket> tickets = pur.getTicketsForPurchase();
 
 				if (tickets.size() - ticketIds.size() == 0) {
-					session.delete(pur);
+					session.remove(pur);
 				}
 
 				trans.commit();
@@ -791,7 +788,9 @@ public class DAO {
 				Seats seat = tic.getSeats();
 				seat.setIsReserved("0");
 
-				session.saveOrUpdate(seat);
+				if (!session.contains(seat)) {
+					session.merge(seat);
+				}
 
 				if (i % batchSize == 0) {
 					session.flush();
@@ -838,7 +837,7 @@ public class DAO {
 			Transaction trans = session.beginTransaction();
 
 			ScreeningDates date = session.get(ScreeningDates.class, screeningDateId);
-			session.delete(date);
+			session.remove(date);
 
 			try {
 				trans.commit();
@@ -875,15 +874,9 @@ public class DAO {
 			if (movieEntity == null) throw new HibernateException("Movie not found: " + movie);
 
 			movieEntity.setCategory(category);
-			session.saveOrUpdate(movieEntity);
-
-			// Retrieve max venue ID safely
-			Integer maxVenueId = (Integer) session.createQuery("SELECT MAX(venuesId) FROM Venues").uniqueResult();
-			int newVenueId = (maxVenueId == null) ? 1 : maxVenueId + 1;
 
 			// Create and save Venue
 			Venues venueEntity = new Venues();
-			venueEntity.setVenuesId(newVenueId);
 			venueEntity.setAddress(location.getFormatted_address());
 			venueEntity.setContact("Tim Roth");
 			venueEntity.setLocation(location);
@@ -891,8 +884,8 @@ public class DAO {
 			venueEntity.setVenues_picture(location.getThumbnail());
 			venueEntity.setScreen_screenId(screeningId);
 
-			session.save(venueEntity);
-			session.buildLockRequest(LockOptions.UPGRADE).lock(venueEntity);
+			session.persist(venueEntity);
+			session.lock(venueEntity, LockModeType.PESSIMISTIC_WRITE);
 
 			// Create and save ScreeningDates; the IDENTITY column generates screeningDatesId.
 			ScreeningDates screeningDate = new ScreeningDates();
@@ -900,7 +893,7 @@ public class DAO {
 			screeningDate.setScreeningDate(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(date));
 			screeningDate.setVenues(venueEntity);
 
-			session.save(screeningDate);
+			session.persist(screeningDate);
 
 			// Create and save Screen
 			Screen screen = new Screen();
@@ -909,9 +902,8 @@ public class DAO {
 			screen.setSeats(30);
 			screen.setScreeningDates(screeningDate);
 
-			session.save(screen);
+			session.persist(screen);
 			venueEntity.setScreen(screen);
-			session.saveOrUpdate(venueEntity);
 
 			// Load and return the Screen with an upgraded lock
 			Screen screenResult = session.get(Screen.class, screen.getScreenId(), LockMode.UPGRADE_NOWAIT);
@@ -939,8 +931,8 @@ public class DAO {
 			// Step 1: Get or create the screen
 			screen = getScreenForAvailability(movie, date, venue, screeningId, category);
 
-			// Flush to ensure the screen gets an ID before creating seats
-			session.saveOrUpdate(screen);
+			// Reattach the screen returned by the other session before creating seats.
+			screen = session.merge(screen);
 			session.flush();
 			session.refresh(screen);
 
@@ -948,19 +940,13 @@ public class DAO {
 				throw new HibernateException("Screen ID is null after save. Something went wrong.");
 			}
 
-			// Step 2: Handle seat ID generation safely
-			String hqlSeats = "select max(seatId) from Seats";
-			Integer maxSeatId = (Integer) session.createQuery(hqlSeats).uniqueResult();
-			int newSeatId = (maxSeatId != null) ? maxSeatId + 1 : 1;
-
-			// Step 3: Generate and save seats
+			// Step 2: Generate and save seats
 			List<Seats> seatsList = new ArrayList<>();
 			String[] alphabet = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P"};
 
 			for (int i = 0; i < nrOfRows; i++) {
 				for (int j = 1; j <= nrOfSeatsInRow; j++) {
 					Seats seat = new Seats();
-					seat.setSeatId(newSeatId++);
 					seat.setIsReserved("0");
 					seat.setScreen(screen);
 					seat.setSeatNumber(alphabet[i] + j);
@@ -968,17 +954,16 @@ public class DAO {
 					seat.setPrice(3);
 					seat.setTax(1.33);
 
-					session.save(seat);
+					session.persist(seat);
 					seatsList.add(seat);
 				}
 			}
 
-			// Step 4: Save updated screen with seats
+			// Step 3: Save updated screen with seats
 			screen.setSeats(seatsList);
-			session.saveOrUpdate(screen);
 			session.flush();
 
-			// Step 5: Commit transaction
+			// Step 4: Commit transaction
 			transaction.commit();
 
 		} catch (Exception e) {
@@ -1016,21 +1001,17 @@ public class DAO {
 			venue_.setAddress(location.getFormatted_address());
 			venue_.setVenues_picture(location.getThumbnail());
 			venue_.setContact("Quentin Tarantino");
-			session.saveOrUpdate(venue_);
 
 			// change date
 			ScreeningDates dates = session.get(ScreeningDates.class, screeningDatesId);
 			dates.setScreeningDate(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
 					.parse(Date));
-			session.saveOrUpdate(dates);
 
 			// change date and movie for the venuesId
 			Screen screen = session.get(Screen.class, screenId);
 			Movie movie = session.get(Movie.class, moviesId);
 			movie.setCategory(category);
 			screen.setMovie(session.get(Movie.class, moviesId));
-			session.saveOrUpdate(movie);
-			session.saveOrUpdate(screen);
 
 			try {
 				trans.commit();

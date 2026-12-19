@@ -11,13 +11,24 @@
         <java.version>21</java.version>
         <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
         <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
-        <quarkus.platform.version>3.19.4</quarkus.platform.version>
-        <infinispan.version>15.0.10.Final</infinispan.version>
+        <quarkus.platform.version>3.40.2</quarkus.platform.version>
+        <infinispan.version>16.3.3</infinispan.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
     <dependencyManagement>
         <dependencies>
+            <!-- Keep transitive modules aligned with the embedded cache provider. -->
+            <dependency>
+                <groupId>org.infinispan</groupId>
+                <artifactId>infinispan-commons</artifactId>
+                <version>${infinispan.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.infinispan</groupId>
+                <artifactId>infinispan-counter-api</artifactId>
+                <version>${infinispan.version}</version>
+            </dependency>
             <dependency>
                 <groupId>${quarkus.platform.group-id}</groupId>
                 <artifactId>${quarkus.platform.artifact-id}</artifactId>
@@ -54,6 +65,17 @@
             <groupId>io.quarkus</groupId>
             <artifactId>quarkus-hibernate-orm</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-c3p0</artifactId>
+            <!-- Match hibernate-core managed by the Quarkus BOM. -->
+            <version>7.4.17.Final</version>
+        </dependency>
+        <dependency>
+            <groupId>net.bytebuddy</groupId>
+            <artifactId>byte-buddy</artifactId>
+            <scope>runtime</scope>
+        </dependency>
 
         <!-- Hibernate Search with Elasticsearch
         <dependency>
@@ -64,7 +86,7 @@
         <dependency>
             <groupId>org.infinispan.protostream</groupId>
             <artifactId>protostream</artifactId>
-            <version>5.0.12.Final</version>
+            <version>6.0.12</version>
         </dependency>
         <dependency>
             <groupId>org.infinispan</groupId>
@@ -79,14 +101,13 @@
         </dependency>
         <dependency>
             <groupId>org.infinispan</groupId>
-            <artifactId>infinispan-hibernate-cache-v62</artifactId>
+            <artifactId>infinispan-hibernate-cache-v66</artifactId>
             <!-- Not present in BOM. See https://issues.redhat.com/browse/ISPN-14841 -->
             <version>${infinispan.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.jboss</groupId>
+            <groupId>io.smallrye</groupId>
             <artifactId>jandex</artifactId>
-            <version>3.2.7</version>
         </dependency>
 
         <!-- Messaging -->
@@ -115,7 +136,7 @@
         <dependency>
             <groupId>org.json</groupId>
             <artifactId>json</artifactId>
-            <version>20240303</version>
+            <version>20260814</version>
         </dependency>
 
         <!-- Logging -->
@@ -128,19 +149,19 @@
         <dependency>
             <groupId>com.braintreepayments.gateway</groupId>
             <artifactId>braintree-java</artifactId>
-            <version>3.36.0</version>
+            <version>3.56.0</version>
         </dependency>
 
         <!-- Common utilities -->
         <dependency>
             <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
-            <version>2.17.0</version>
+            <version>2.22.0</version>
         </dependency>
         <dependency>
             <groupId>commons-codec</groupId>
             <artifactId>commons-codec</artifactId>
-            <version>1.17.1</version>
+            <version>1.23.0</version>
         </dependency>
 
         <!-- Testing -->
@@ -183,7 +204,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.2.5</version>
+                <version>3.6.1</version>
             </plugin>
             <plugin>
                 <groupId>io.quarkus.platform</groupId>
@@ -201,7 +222,7 @@
 
             <plugin>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.12.1</version>
+                <version>3.16.0</version>
                 <configuration>
                     <source>${java.version}</source>
                     <target>${java.version}</target>
